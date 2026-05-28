@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Aves de Chile</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            :root {
+                --texto: #000;
+                --fondo: #eee;
+                --blanco: #fff;
+                --fuente: "Inconsolata", monospace;
+                --otrafuente: "Roboto", sans-serif;
+            }
+            body {
+                font-family: var(--fuente);
+                background: var(--fondo);
+            }
+            div#contenedor {
+                width: 90%;
+                max-width: 580px;
+                margin: 1rem auto;
+                box-shadow: 0 0 3px rgba(200, 200, 200, 0.5);
+                padding: 2rem;
+                background: var(--blanco);
+            }
+            h1 {
+                font-family: var(--otrafuente);
+                text-align: left center;
+                font-size: calc(1rem + 2vw + 2vh);
+                margin: 3vw auto;
+                padding-left: calc(2rem + 2vw + 2vh);
+                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="-3.89 0 62.445 62.445"><g id="Group_5854" data-name="Group 5854" transform="translate(-1070.472 -1197.651)"><g id="Group_5852" data-name="Group 5852"><g id="Group_5800" data-name="Group 5800"><g id="Group_5799" data-name="Group 5799"><g id="Group_5798" data-name="Group 5798"><path id="Path_2121" data-name="Path 2121" d="M1115.252,1233.129c-.458-.254-.82-.446-1.052-.567.492.531.825.91,1,1.109C1115.214,1233.489,1115.238,1233.315,1115.252,1233.129Z" fill="%23b3b347"/></g></g></g><g id="Group_5803" data-name="Group 5803"><g id="Group_5802" data-name="Group 5802"><g id="Group_5801" data-name="Group 5801"><path id="Path_2122" data-name="Path 2122" d="M1071.435,1208.359l2.8,2.8-1.8.9a.611.611,0,0,0-.023,1.081l7.306,4.059,2.614-5.229-10.094-4.751A.709.709,0,0,0,1071.435,1208.359Z" fill="%23333"/></g></g></g><g id="Group_5806" data-name="Group 5806"><g id="Group_5805" data-name="Group 5805"><g id="Group_5804" data-name="Group 5804"><path id="Path_2123" data-name="Path 2123" d="M1123.84,1243.755s1.589-2.769-1.418-5.669a37.576,37.576,0,0,0-7.17-4.957c-.014.186-.038.36-.055.542a20.656,20.656,0,0,1-2.72,8.667,16.7,16.7,0,0,1-3.581,4.252h10.692l1.417-2.835Z" fill="%23333"/></g></g></g><g id="Group_5809" data-name="Group 5809"><g id="Group_5808" data-name="Group 5808"><g id="Group_5807" data-name="Group 5807"><path id="Path_2124" data-name="Path 2124" d="M1121.005,1243.755l-1.417,2.835s2.176,2.573,4.252,2.834a7.611,7.611,0,0,0,0-5.669Z" fill="%23b3b3b3"/></g></g></g><g id="Group_5812" data-name="Group 5812"><g id="Group_5811" data-name="Group 5811"><g id="Group_5810" data-name="Group 5810"><circle id="Ellipse_160" data-name="Ellipse 160" cx="1.417" cy="1.417" r="1.417" transform="translate(1118.17 1239.503)" fill="%23b3b347"/></g></g></g><g id="Group_5815" data-name="Group 5815"><g id="Group_5814" data-name="Group 5814"><g id="Group_5813" data-name="Group 5813"><path id="Path_2125" data-name="Path 2125" d="M1105.415,1229.582v11.428a4.987,4.987,0,0,0,2.834,1.328v-8.5Z" fill="%23333"/></g></g></g><g id="Group_5818" data-name="Group 5818"><g id="Group_5817" data-name="Group 5817"><g id="Group_5816" data-name="Group 5816"><path id="Path_2126" data-name="Path 2126" d="M1106.191,1241.574a5.84,5.84,0,0,0,1.062.557l.065.023c.083.03.165.057.246.079l.092.025c.074.018.147.033.22.045l.086.014a2.189,2.189,0,0,0,.287.021v-8.5l-2.834-4.252v11.428q.4.315.774.562Z" fill="%23333"/></g></g></g><g id="Group_5821" data-name="Group 5821"><g id="Group_5820" data-name="Group 5820"><g id="Group_5819" data-name="Group 5819"><path id="Path_2127" data-name="Path 2127" d="M1099.61,1219.862l.135.1c.137.1.268.2.4.3.255.186.509.373.758.558.18.134.355.267.532.4.249.188.5.376.74.562.168.129.332.257.5.385.242.188.485.376.72.562.155.122.3.242.457.363.236.189.473.378.7.564l.419.344c.23.188.46.376.683.562.13.108.255.214.383.322.222.186.444.373.659.556.122.1.238.206.358.309.211.182.423.364.626.542l.327.289c.2.179.406.358.6.533l.289.261c.2.178.393.355.58.527.09.082.173.161.26.242.185.17.371.342.546.507.089.082.171.161.256.242l.494.469c.084.08.161.156.243.235.151.146.3.293.446.434.08.078.152.15.229.226l.4.4c.075.076.142.145.215.218l.353.357.268.276c.081.085.167.173.244.253.161.167.311.326.451.475-.185-.907-1.517-5.116-10.893-12.568h-3.663C1099.427,1219.728,1099.516,1219.8,1099.61,1219.862Z" fill="%23b3b347"/></g></g></g><g id="Group_5824" data-name="Group 5824"><g id="Group_5823" data-name="Group 5823"><g id="Group_5822" data-name="Group 5822"><path id="Path_2128" data-name="Path 2128" d="M1104.974,1223.994l-.419-.344c-.23-.186-.467-.375-.7-.564-.152-.121-.3-.241-.457-.363-.235-.186-.478-.374-.72-.562-.165-.128-.329-.256-.5-.385-.242-.186-.491-.374-.74-.562-.177-.133-.352-.266-.532-.4-.248-.185-.5-.372-.758-.558l-.4-.295v8.2l2.835,4.252v5.791l.131.147c.176.2.35.394.523.581.072.078.144.153.216.229q.24.255.477.493c.065.065.129.13.194.193q.267.261.526.5l.121.111c.219.2.435.38.647.549v-16.654C1105.268,1224.236,1105.123,1224.115,1104.974,1223.994Z" fill="%23ffff40"/></g></g></g><g id="Group_5827" data-name="Group 5827"><g id="Group_5826" data-name="Group 5826"><g id="Group_5825" data-name="Group 5825"><path id="Path_2129" data-name="Path 2129" d="M1114.2,1232.562c-.178-.093-.282-.145-.282-.145a1.579,1.579,0,0,0-.029-.188c-.14-.149-.291-.308-.451-.475-.077-.08-.163-.168-.244-.253l-.268-.276-.353-.357c-.073-.073-.14-.142-.215-.218l-.4-.4c-.077-.076-.149-.148-.229-.226l-.446-.434c-.082-.079-.159-.155-.243-.235l-.494-.469c-.085-.081-.167-.16-.256-.242-.175-.165-.361-.337-.546-.507-.087-.081-.17-.16-.26-.242-.187-.172-.384-.349-.58-.527l-.289-.261c-.195-.174-.4-.354-.6-.533l-.327-.289c-.2-.178-.415-.36-.626-.542-.12-.1-.236-.205-.358-.309-.215-.183-.437-.37-.659-.556-.128-.108-.253-.214-.383-.322l-.242-.2v5.226l2.834,4.252v8.5h4.228a20.656,20.656,0,0,0,2.72-8.667C1115.025,1233.472,1114.692,1233.093,1114.2,1232.562Z" fill="%23b3b347"/></g></g></g><g id="Group_5851" data-name="Group 5851"><g id="Group_5850" data-name="Group 5850"><g id="Group_5849" data-name="Group 5849"><path id="Path_2137" data-name="Path 2137" d="M1109.48,1227.9c-.187-.172-.384-.349-.58-.527C1109.1,1227.546,1109.293,1227.723,1109.48,1227.9Z" fill="none"/></g></g></g></g><g id="Group_5853" data-name="Group 5853"><path id="Path_2138" data-name="Path 2138" d="M1124.652,1243.8c.552-1.291.769-3.859-1.709-6.249a38.432,38.432,0,0,0-7.327-5.073.729.729,0,0,0-.527-.052l-.339-.369a.785.785,0,0,0-.163-.129c-.329-1.348-2.06-5.644-11.124-12.849-2.128-1.691-4.56-3.456-7.22-5.247V1198.4a.75.75,0,0,0-1.5,0v14.426q-.662-.435-1.335-.866V1198.4a.75.75,0,0,0-1.5,0v12.613q-1.53-.96-3.115-1.918a.75.75,0,0,0-1.016,1.051l1.361,2.1c-1.076-.61-2.152-1.2-3.218-1.759a.75.75,0,0,0-1.014,1.01c0,.007.219.421.593,1.126l-2.847-1.34-10.095-4.75a1.458,1.458,0,0,0-1.652,2.351h0l2.062,2.062-.867.434a1.362,1.362,0,0,0-.052,2.408l7.305,4.059,4.156,2.308c.488,1.845,3.092,10.983,8.4,18.2v9.716c-.06.043-.123.082-.181.13a3.36,3.36,0,0,0-1.236,2.6.75.75,0,0,0,.723.776h.027a.747.747,0,0,0,.667-.418v8.172a.75.75,0,0,0,1.5,0V1248.98a5.186,5.186,0,0,1,1.335-.292v10.658a.75.75,0,0,0,1.5,0v-8.112a4.331,4.331,0,0,0,1.417-3.24.616.616,0,0,0-.017-.072.724.724,0,0,0-.044-.178.656.656,0,0,0-.018-.073l-1.338-2.676v-1.875a16.059,16.059,0,0,0,10.589,4.22h12.421c.653.705,2.556,2.584,4.493,2.829.031,0,.063.005.094.005a.75.75,0,0,0,.68-.434A8.362,8.362,0,0,0,1124.652,1243.8Z" fill="%231a1a1a"/><path id="Path_2139" data-name="Path 2139" d="M1119.588,1242.338a1.417,1.417,0,1,0-1.418-1.418A1.418,1.418,0,0,0,1119.588,1242.338Z" fill="%231a1a1a"/></g></g></svg>');
+                background-repeat: no-repeat;
+                background-size: calc(1.5rem + 2vw + 2vh);
+            }
+            h2 {
+                font-family: var(--otrafuente);
+                margin: 3rem 0 1rem 0;
+            }
+            p {
+                margin: 0.75rem 0;
+                line-height: 1.6;
+            }
+            a {
+                color: var(--texto);
+            }
+
+            /* === SELECT === */
+            .filtro-wrapper {
+                margin: 1.5rem 0 0.5rem 0;
+            }
+            .filtro-wrapper label {
+                display: block;
+                font-family: var(--otrafuente);
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.4rem;
+                color: #444;
+            }
+            #filtro-orden {
+                font-family: var(--fuente);
+                font-size: 1rem;
+                padding: 0.4rem 0.8rem;
+                border: 1px solid silver;
+                border-radius: 0;
+                background: var(--blanco);
+                color: var(--texto);
+                cursor: pointer;
+                appearance: none;
+                -webkit-appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23333' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 0.75rem center;
+                padding-right: 2.2rem;
+                min-width: 220px;
+                transition: border-color ease 0.3s;
+            }
+            #filtro-orden:focus {
+                outline: none;
+                border-color: #333;
+            }
+            /* === FIN SELECT === */
+
+            /* === GRÁFICO === */
+            #grafico-wrapper {
+                margin: 2rem 0 1rem 0;
+            }
+            #grafico-wrapper h2 {
+                margin-bottom: 1rem;
+            }
+            .barra-fila {
+                display: flex;
+                align-items: center;
+                margin-bottom: 0.5rem;
+                gap: 0.5rem;
+            }
+            .barra-label {
+                font-family: var(--fuente);
+                font-size: 0.8rem;
+                width: 140px;
+                flex-shrink: 0;
+                text-align: right;
+                color: #444;
+            }
+            .barra-contenedor {
+                flex: 1;
+                background: #f0f0f0;
+                height: 1.2rem;
+                border: 1px solid #ddd;
+            }
+            .barra-fill {
+                height: 100%;
+                background: #333;
+                transition: width 0.5s ease;
+            }
+            .barra-numero {
+                font-family: var(--fuente);
+                font-size: 0.8rem;
+                width: 2rem;
+                flex-shrink: 0;
+                color: #555;
+            }
+            /* === FIN GRÁFICO === */
+
+            ol,
+            ul {
+                list-style-position: inside;
+                list-style: none;
+                width: 100%;
+                margin: 1rem 0;
+                border-top: 1px solid silver;
+                font-family: var(--fuente);
+            }
+            ol li {
+                border-bottom: 1px solid silver;
+                padding: 0.5rem 0;
+            }
+            ol li:last-child {
+                border-bottom: 3px solid silver;
+            }
+            ol li a {
+                text-decoration: none;
+                color: var(--texto);
+                transition: all ease 0.5s;
+            }
+            ol li a:hover {
+                letter-spacing: 0.1rem;
+                transition: all ease 0.5s;
+            }
+            ol li a:nth-child(1) {
+                display: inline-block;
+                width: 50%;
+            }
+            ol li a[target="_blank"] {
+                margin-left: 1rem;
+            }
+            .tiny {
+                width: 2rem;
+                height: auto;
+                border-radius: 50% 50%;
+                margin-right: 0.5rem;
+            }
+
+            /* POR DEFECTO, LA SECCIÓN DE AVES NO SE VE */
+            #seccion-lista {
+                display: none;
+            }
+            #seccion-lista.visible {
+                display: block;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="contenedor">
+            <h1>Aves de Chile</h1>
+            <p>En la siguiente entrada se mostrará el orden taxonómico de las aves en Chile. ¿Qué es el orden taxonómico? La taxonomía es la rama de la biología encargada de nombrar y clasificar los diferentes organismos vivos. En nuestro caso, las aves del país. Así mismo agregamos un gráfico de barras para mostrar la cantidad de aves por orden.</p>
+
+            <h2>Orden de Aves en Chile</h2>
+
+            <!-- SELECT FILTRO -->
+            <div class="filtro-wrapper">
+                <label for="filtro-orden">Mostrar aves:</label>
+                <select id="filtro-orden">
+                    <option value="">— Selecciona un grupo —</option>
+                </select>
+            </div>
+            <!-- FIN SELECT FILTRO -->
+
+            <!-- SECCIÓN LISTA DE AVES SEGÚN ORDEN SELECCIONADO -->
+            <div id="seccion-lista">
+                <h2 id="titulo-orden"></h2>
+                <ol id="lista-aves"></ol>
+            </div>
+
+            <!-- GRÁFICO DE BARRAS -->
+            <div id="grafico-wrapper">
+                <h2>Cantidad de aves por orden</h2>
+                <div id="grafico"></div>
+            </div>
+        </div>
+
+        <script>
+            fetch("https://api.myjson.online/v1/records/b4cc6491-a885-4cf0-8760-c06ccd90e3ce")
+                .then((respuesta) => {
+                    if (!respuesta.ok) {
+                        throw new Error("Error HTTP: " + respuesta.status);
+                    }
+                    return respuesta.json();
+                })
+                .then((datos) => {
+                    var aves = datos.data;
+                    console.log("Datos recibidos:", aves);
+
+                    // Construir mapa de órdenes → aves
+                    const ordenes = {};
+                    aves.forEach((ave) => {
+                        const orden = ave.info?.order?.value || "Sin orden";
+                        if (!ordenes[orden]) {
+                            ordenes[orden] = [];
+                        }
+                        ordenes[orden].push(ave);
+                    });
+
+                    // Ordenar las claves alfabéticamente
+                    const nombresOrden = Object.keys(ordenes).sort();
+
+                    // Poblar el SELECT
+                    const select = document.getElementById("filtro-orden");
+                    nombresOrden.forEach((nombre) => {
+                        const opcion = document.createElement("option");
+                        opcion.value = nombre;
+                        opcion.textContent = nombre + " (" + ordenes[nombre].length + ")";
+                        select.appendChild(opcion);
+                    });
+
+                    // Dibujar gráfico de barras
+                    const maxCantidad = Math.max(...nombresOrden.map((n) => ordenes[n].length));
+                    const grafico = document.getElementById("grafico");
+                    nombresOrden.forEach((nombre) => {
+                        const cantidad = ordenes[nombre].length;
+                        const porcentaje = (cantidad / maxCantidad) * 100;
+
+                        const fila = document.createElement("div");
+                        fila.className = "barra-fila";
+                        fila.innerHTML = `
+                            <span class="barra-label">${nombre}</span>
+                            <div class="barra-contenedor">
+                                <div class="barra-fill" style="width: ${porcentaje}%"></div>
+                            </div>
+                            <span class="barra-numero">${cantidad}</span>
+                        `;
+                        grafico.appendChild(fila);
+                    });
+
+                    // Evento del SELECT: mostrar lista de aves del orden elegido
+                    select.addEventListener("change", function () {
+                        const valor = this.value;
+                        const seccion = document.getElementById("seccion-lista");
+                        const lista = document.getElementById("lista-aves");
+                        const titulo = document.getElementById("titulo-orden");
+
+                        lista.innerHTML = "";
+
+                        if (valor === "") {
+                            seccion.classList.remove("visible");
+                            return;
+                        }
+
+                        titulo.textContent = valor;
+                        const avesDelOrden = ordenes[valor];
+                        avesDelOrden.forEach((ave) => {
+                            lista.innerHTML += `<li><img src="${ave.image.url}" class="tiny" alt="${ave.names.spanish}"/>${ave.names.spanish}</li>`;
+                        });
+
+                        seccion.classList.add("visible");
+                    });
+                })
+                .catch((error) => {
+                    console.error("Algo salió mal:", error);
+                });
+        </script>
+    </body>
+</html>
